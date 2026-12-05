@@ -139,6 +139,7 @@ main{min-height:100svh;display:grid;place-items:center}
 .cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:start;gap:.25cqw;padding:.3cqw .95cqw;border-bottom:1px solid var(--ink);background:var(--blue);color:white}
 .coord{grid-column:2;grid-row:1;font:700 .75cqw var(--mono);margin-top:.26em;color:inherit}
 .mission{grid-column:1;grid-row:1;font-family:Paperlogy,var(--sans);font-weight:900;font-size:1.95cqw;line-height:1.15;letter-spacing:-.06em;word-break:keep-all;overflow-wrap:anywhere}
+.mission,.mission .condition{-webkit-text-stroke:.055em #000;paint-order:stroke fill}
 .mission.compact{font-size:1.77cqw}.condition{display:block;font:900 .58em/1.12 Paperlogy,var(--sans);letter-spacing:-.035em;margin-top:.16em}
 .tile.line{border-color:var(--ink)}.tile.line .cardhead{background:var(--pink)}
 .roster{background:var(--tile-yellow);min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:.56cqw .9cqw .48cqw;gap:.18cqw}

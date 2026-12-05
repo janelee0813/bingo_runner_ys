@@ -112,7 +112,7 @@ main{min-height:100svh;display:grid;place-items:center}
 .frame{height:100%;padding:1.6cqw;display:grid;grid-template-columns:minmax(0,25fr) minmax(0,75fr);gap:1.25cqw}
 .poster,.tile{border:max(1px,.11cqw) solid var(--ink);background:var(--white);overflow:hidden}
 .poster{border-radius:2.2cqw;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0}
-.identity{position:relative;isolation:isolate;overflow:hidden;padding:1.65cqw 1.5cqw 1.4cqw;background:#7840c9;color:white}
+.identity{position:relative;isolation:isolate;overflow:hidden;padding:1.65cqw 1.5cqw 1.4cqw;background:#cc1018;color:white}
 .brand{width:8cqw;height:auto;display:block}
 .identity h1{font:800 3.0cqw/1.05 var(--sans);letter-spacing:-.075em;margin:1.35cqw 0 0}
 .identity h1 span{display:block;font-size:1.3cqw;letter-spacing:-.035em;margin-bottom:.3em}
@@ -140,9 +140,9 @@ main{min-height:100svh;display:grid;place-items:center}
 .coord{grid-column:2;grid-row:1;font:700 .75cqw var(--mono);margin-top:.26em;color:inherit}
 .mission{grid-column:1;grid-row:1;font-family:Paperlogy,var(--sans);font-weight:900;font-size:1.95cqw;line-height:1.15;letter-spacing:-.06em;word-break:keep-all;overflow-wrap:anywhere}
 .mission,.mission .condition{-webkit-text-stroke:.055em #000;paint-order:stroke fill}
-.mission.compact{font-size:1.77cqw}.condition{display:block;font:900 .58em/1.12 Paperlogy,var(--sans);letter-spacing:-.035em;margin-top:.16em}
+.mission.compact{font-size:1.77cqw}.condition{font:900 .58em/1.12 Paperlogy,var(--sans);letter-spacing:-.035em}
 .tile.line{border-color:var(--ink)}.tile.line .cardhead{background:var(--pink)}
-.roster{background:var(--tile-yellow);min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:.56cqw .9cqw .48cqw;gap:.18cqw}
+.roster{background:var(--tile-yellow);min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);padding:.56cqw .9cqw .48cqw}
 .meta{color:var(--soft);font-size:.84cqw;font-weight:620}.names{min-height:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr));align-items:center;column-gap:.43cqw}
 .name{justify-self:start;max-width:100%;white-space:nowrap;font-size:1.22cqw;line-height:1.17;font-weight:650;letter-spacing:-.035em;border-radius:100em;border:1px solid var(--ink);background:var(--white);color:var(--ink);padding:.19em .62em}
 .name.wide{font-size:1.16cqw}.win-name{background:var(--pink);border-color:var(--ink);color:var(--ink);font-weight:800}.empty{color:var(--soft);font-size:1.1cqw}
@@ -279,11 +279,11 @@ function paintRanking(){
 function paintMission(element,text){
  const match=text.match(/^(.*?)\s*(\([^()]+\))$/);
  const title=match?match[1]:text;element.textContent=title;element.classList.toggle('compact',title.length>10);
- if(match){const detail=document.createElement('span');detail.className='condition';detail.textContent=match[2];element.append(detail)}
+ if(match){const detail=document.createElement('span');detail.className='condition';detail.textContent=match[2];element.append(' ',detail)}
 }
 const tiles=cards.map((card,i)=>{
  const button=document.createElement('button');button.className='tile';button.type='button';button.style.setProperty('--i',i);
- button.innerHTML='<span class="cardhead"><span class="coord">'+coord(i)+'</span><span class="mission"></span></span><span class="roster"><span class="meta"><span class="count"></span></span><span class="names"></span></span>';
+ button.innerHTML='<span class="cardhead"><span class="coord">'+coord(i)+'</span><span class="mission"></span></span><span class="roster"><span class="names"></span></span>';
  button.onclick=()=>{selected=i;id('pin').value='';id('lock-message').textContent='';id('lock').showModal();id('pin').focus()};
  id('grid').append(button);return button;
 });
@@ -307,7 +307,6 @@ id('unlock').onsubmit=async e=>{
 };
 function paintNames(i){
  const tile=tiles[i],box=tile.querySelector('.names');
- tile.querySelector('.count').textContent='달성자 '+cards[i].names.length+'명';
  const items=cards[i].names.map((name,k)=>{
   const chip=document.createElement('span');chip.className='name';
   const label=document.createElement('span');label.className='bubble-label';label.textContent=name;chip.append(label);
@@ -354,7 +353,9 @@ function fitAll(){
   mission.style.removeProperty('font-size');
   const style=getComputedStyle(head),available=head.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
   const size=largestFit(parseFloat(getComputedStyle(mission).fontSize),px=>{
-   mission.style.fontSize=px+'px';return mission.offsetHeight<=available;
+   mission.style.fontSize=px+'px';
+   const twoLines=2*parseFloat(getComputedStyle(mission).lineHeight);
+   return mission.offsetHeight<=Math.min(available,Math.ceil(twoLines)+1);
   });
   mission.style.fontSize=size+'px';
   fitNames(tile.querySelector('.names'));
